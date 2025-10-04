@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Online Work - Application Form</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --secondary: #06b6d4;
+      --bg: linear-gradient(135deg, #e0f2fe, #f5f3ff);
+      --card-bg: #ffffff;
+      --text-dark: #0f172a;
+      --text-light: #475569;
+    }
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', system-ui, sans-serif;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text-dark);
+      padding: 24px;
+      background-attachment: fixed;
+      background-size: cover;
+    }
+    .container {
+      max-width: 900px;
+      margin: 24px auto;
+      padding: 32px;
+      background: var(--card-bg);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(79, 70, 229, 0.1);
+      border: 2px solid rgba(6, 182, 212, 0.2);
+      animation: fadeIn 1s ease-in-out;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      text-align: center;
+      color: var(--primary);
+    }
+    p.lead {
+      text-align: center;
+      color: var(--text-light);
+      margin-bottom: 24px;
+    }
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .full {
+      grid-column: 1/3;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+    input[type="text"], input[type="email"], input[type="tel"], select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: all 0.3s;
+      outline: none;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--secondary);
+      box-shadow: 0 0 8px rgba(6, 182, 212, 0.3);
+    }
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    .small {
+      font-size: 12px;
+      color: var(--text-light);
+      margin-top: 6px;
+    }
+    .row {
+      display: flex;
+      gap: 10px;
+    }
+    .btn {
+      background: var(--primary);
+      color: white;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .btn:hover {
+      background: var(--secondary);
+      transform: translateY(-2px);
+    }
+    .help {
+      font-size: 13px;
+      color: var(--secondary);
+    }
+    .file-input {
+      padding: 12px;
+      border: 2px dashed #cbd5e1;
+      border-radius: 10px;
+      text-align: center;
+      background: #f8fafc;
+      transition: background 0.3s;
+    }
+    .file-input:hover {
+      background: #e0f2fe;
+    }
+    @media (max-width: 700px) {
+      form {
+        grid-template-columns: 1fr;
+      }
+      .full {
+        grid-column: auto;
+      }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Online Work Application Form</h1>
+    <p class="lead">Fill in your details below — this form is for freelancing, remote jobs, or online assignments.</p>
+
+    <form id="onlineForm" action="#" method="post" enctype="multipart/form-data" onsubmit="return handleSubmit(event)">
+
+      <div>
+        <label for="name">Full Name *</label>
+        <input type="text" id="name" name="name" placeholder="Your full name" required />
+      </div>
+
+      <div>
+        <label for="email">Email *</label>
+        <input type="email" id="email" name="email" placeholder="name@example.com" required />
+      </div>
+
+      <div>
+        <label for="phone">Phone / WhatsApp</label>
+        <input type="tel" id="phone" name="phone" placeholder="+91 9XXXXXXXXX" />
+      </div>
+
+      <div>
+        <label for="city">City / State</label>
+        <input type="text" id="city" name="city" placeholder="e.g. Delhi, India" />
+      </div>
+
+      <div class="full">
+        <label for="skills">Main Skills (comma separated) *</label>
+        <input type="text" id="skills" name="skills" placeholder="e.g. Content Writing, Video Editing, Social Media" required />
+        <div class="small">Separate each skill with a comma — helps for filtering/hiring.</div>
+      </div>
+
+      <div>
+        <label for="experience">Experience (Years)</label>
+        <select id="experience" name="experience">
+          <option value="0">0 (Beginner)</option>
+          <option value="1">1</option>
+          <option value="2-3">2-3</option>
+          <option value="4-6">4-6</option>
+          <option value="7+">7+</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="rate">Expected Rate (per hour or project)</label>
+        <input type="text" id="rate" name="rate" placeholder="e.g. ₹300/hr or ₹5000/project" />
+      </div>
+
+      <div class="full">
+        <label for="portfolio">Portfolio / Sample Work (URL)</label>
+        <input type="text" id="portfolio" name="portfolio" placeholder="e.g. https://yourportfolio.com" />
+      </div>
+
+      <div class="full">
+        <label for="about">Short Introduction / What kind of work you can do *</label>
+        <textarea id="about" name="about" placeholder="Describe yourself and the kind of online work you can handle" required></textarea>
+      </div>
+
+      <div>
+        <label for="availability">Availability (hours/week)</label>
+        <input type="text" id="availability" name="availability" placeholder="e.g. 10-20 hours/week" />
+      </div>
+
+      <div>
+        <label for="worktype">Type of Work</label>
+        <select id="worktype" name="worktype">
+          <option>Freelance (Project-basis)</option>
+          <option>Part-time Remote</option>
+          <option>Full-time Remote</option>
+          <option>Internship / Trial</option>
+        </select>
+      </div>
+
+      <div class="full">
+        <label>Upload Resume / Sample File</label>
+        <div class="file-input">
+          <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx,.zip" />
+          <div class="small">Upload PDF or DOC (Max 5MB). Size check handled on server-side.</div>
+        </div>
+      </div>
+
+      <div class="full">
+        <label><input type="checkbox" id="consent" name="consent" required /> I agree that my data can be used for hiring/contact purposes.</label>
+      </div>
+
+      <div class="full row" style="justify-content:space-between;align-items:center;margin-top:6px">
+        <div class="help">Please review all information before submitting.</div>
+        <div>
+          <button type="reset" class="btn" style="background:#94a3b8;margin-right:8px">Reset</button>
+          <button type="submit" class="btn">Submit</button>
+        </div>
+      </div>
+
+    </form>
+
+    <script>
+      function handleSubmit(e){
+        e.preventDefault();
+        const form = document.getElementById('onlineForm');
+        const name = form.name.value.trim();
+        const email = form.email.value.trim();
+        const skills = form.skills.value.trim();
+        const about = form.about.value.trim();
+        const resume = form.resume.files[0];
+
+        if(!name || !email || !skills || !about){
+          alert('Please fill in all required fields: Name, Email, Skills, and Introduction.');
+          return false;
+        }
+        if(resume && resume.size > 5 * 1024 * 1024){
+          alert('Uploaded file is larger than 5MB.');
+          return false;
+        }
+
+        const payload = {
+          name, email, phone: form.phone.value,
+          city: form.city.value, skills, experience: form.experience.value,
+          rate: form.rate.value, portfolio: form.portfolio.value,
+          about, availability: form.availability.value, worktype: form.worktype.value
+        };
+        console.log('Form payload:', payload);
+        alert('Form prepared successfully — this is demo mode. Add a fetch() call to send it to a server.');
+        return false;
+      }
+    </script>
+
+  </div>
+</body>
+</html>
+
